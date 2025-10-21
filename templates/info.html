@@ -1,0 +1,27 @@
+{% extends "base.html" %} {% block content %}
+
+<h2>💊 Medicinal & Nutritional Values of Rice</h2>
+
+{% for name, data in rice_info.items() %}
+<div class="info-item">
+  <img src="/{{ data.image }}" alt="{{ name }}" width="70" height="70" />
+  <div class="info-text">
+    <h3>{{ name }}</h3>
+    <p>{{ data.info }}</p>
+  </div>
+</div>
+<hr />
+{% endfor %}
+
+<h2>🚨 Common Rice Diseases</h2>
+
+{% for disease, data in rice_diseases.items() %}
+<div class="disease-item">
+  <img src="/{{ data.image }}" alt="{{ disease }}" width="70" height="70" />
+  <div class="disease-text">
+    <h3>{{ disease }}</h3>
+    <p>{{ data.info }}</p>
+  </div>
+</div>
+<hr />
+{% endfor %} {% endblock %}

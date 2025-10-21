@@ -1,0 +1,116 @@
+{% extends "base.html" %} {% block content %}
+
+<link rel="stylesheet" href="static/css/disease.css" />
+
+<div class="classifier-container">
+  <h2>🌾 Rice Disease Classification</h2>
+  <p class="subtitle">
+    Upload an image of a rice plant and our AI model will detect any common
+    disease instantly.
+  </p>
+
+  <form id="diseaseForm" enctype="multipart/form-data">
+    <div class="upload-box" id="diseaseUploadBox">
+      <input
+        type="file"
+        id="diseaseFileInput"
+        name="file"
+        accept="image/*"
+        required
+        hidden
+      />
+      <label for="diseaseFileInput" class="upload-label">
+        <div class="upload-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <p>Click or Drag & Drop to Upload an Image</p>
+        <span>Supported formats: JPG, PNG, JPEG</span>
+      </label>
+    </div>
+
+    <button type="submit" id="predictBtn" class="predict-btn">
+      🔍 Predict Disease
+    </button>
+  </form>
+
+  <div id="preview" class="image-preview"></div>
+  <div id="result" class="prediction-result"></div>
+</div>
+
+<script>
+  const diseaseUploadBox = document.getElementById("diseaseUploadBox");
+  const diseaseFileInput = document.getElementById("diseaseFileInput");
+  const preview = document.getElementById("preview");
+  const result = document.getElementById("result");
+  const diseaseForm = document.getElementById("diseaseForm");
+
+  // Preview image
+  diseaseFileInput.addEventListener("change", () => {
+    const file = diseaseFileInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        preview.innerHTML = `
+          <h3>🖼 Preview</h3>
+          <img src="${reader.result}" alt="Preview" class="preview-img">
+        `;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Drag & drop highlight
+  diseaseUploadBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    diseaseUploadBox.style.borderColor = "#b71c1c";
+    diseaseUploadBox.style.transform = "scale(1.03)";
+  });
+
+  diseaseUploadBox.addEventListener("dragleave", () => {
+    diseaseUploadBox.style.borderColor = "#f44336";
+    diseaseUploadBox.style.transform = "scale(1)";
+  });
+
+  diseaseUploadBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    diseaseUploadBox.style.borderColor = "#f44336";
+    diseaseUploadBox.style.transform = "scale(1)";
+    diseaseFileInput.files = e.dataTransfer.files;
+    const event = new Event("change");
+    diseaseFileInput.dispatchEvent(event);
+  });
+
+  // Submit form via fetch
+  diseaseForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const file = diseaseFileInput.files[0];
+    if (!file) {
+      alert("Please upload an image!");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    result.innerHTML = `<div class='loading'>⏳ Predicting... Please wait</div>`;
+
+    try {
+      const response = await fetch("/disease/predict", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+
+      result.innerHTML = `
+        <h3>Prediction: ${data.prediction}</h3>
+        <p>Confidence: ${(data.confidence * 100).toFixed(2)}%</p>
+        <p>${data.info}</p>
+      `;
+    } catch (err) {
+      console.error(err);
+      result.innerHTML = `<p class="error">Error predicting the disease.</p>`;
+    }
+  });
+</script>
+
+{% endblock %}

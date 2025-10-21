@@ -1,0 +1,112 @@
+{% extends "base.html" %} {% block content %}
+
+<link rel="stylesheet" href="/static/css/classify.css" />
+
+<div class="classifier-container">
+  <!-- Background container for cross-fade -->
+  <div class="bg-images-container">
+    <div
+      class="bg-image"
+      style="
+        background-image: url('/static/imgs/global-warming-illustration.jpg');
+        opacity: 1;
+      "
+    ></div>
+    <div
+      class="bg-image"
+      style="background-image: url('/static/imgs/Scene-20.jpg'); opacity: 0"
+    ></div>
+  </div>
+
+  <!-- Overlay for text/content -->
+  <div class="overlay">
+    <h2>🌾 Rice Variety Classification</h2>
+    <p class="subtitle">
+      Upload an image of rice grain and let our AI model predict its variety
+      instantly.
+    </p>
+
+    <form id="riceForm" enctype="multipart/form-data">
+      <div class="upload-box" id="uploadBox">
+        <input type="file" id="fileInput" name="file" accept="image/*" hidden />
+        <label for="fileInput" class="upload-label">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <p class="upload-text">Click or Drag & Drop to Upload an Image</p>
+          <span class="upload-hint">Supported formats: JPG, PNG, JPEG</span>
+        </label>
+      </div>
+      <button id="predictBtn" class="predict-btn">🔍 Predict Variety</button>
+    </form>
+
+    <div id="preview" class="image-preview"></div>
+    <div id="result" class="prediction-result"></div>
+  </div>
+</div>
+
+<script>
+  // -------------------------------
+  // Cross-fade background images
+  // -------------------------------
+  const bgImages = document.querySelectorAll(".bg-images-container .bg-image");
+  let current = 0;
+  let next = 1;
+
+  setInterval(() => {
+    bgImages[current].style.opacity = 0;
+    bgImages[next].style.opacity = 1;
+
+    current = next;
+    next = (next + 1) % bgImages.length;
+  }, 5000);
+
+  // -------------------------------
+  // Image upload preview & drag/drop
+  // -------------------------------
+  const fileInput = document.getElementById("fileInput");
+  const preview = document.getElementById("preview");
+  const result = document.getElementById("result");
+  const form = document.getElementById("riceForm");
+  const uploadBox = document.getElementById("uploadBox");
+
+  uploadBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    uploadBox.classList.add("dragover");
+  });
+
+  uploadBox.addEventListener("dragleave", () => {
+    uploadBox.classList.remove("dragover");
+  });
+
+  uploadBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    uploadBox.classList.remove("dragover");
+    fileInput.files = e.dataTransfer.files;
+    fileInput.dispatchEvent(new Event("change"));
+  });
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        preview.innerHTML = `<h3>🖼 Preview</h3><img src="${reader.result}" alt="Preview" class="preview-img" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
+    result.innerHTML = `<div class='loading'>⏳ Predicting... Please wait</div>`;
+  });
+
+  // -------------------------------
+  // Fade-in overlay for smooth text
+  // -------------------------------
+  window.addEventListener("load", () => {
+    document.querySelector(".overlay").classList.add("visible");
+  });
+</script>
+
+{% endblock %}

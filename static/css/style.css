@@ -1,0 +1,258 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 240px;
+  background: #2e8b57;
+  color: white;
+  padding: 20px;
+}
+.sidebar h2 {
+  margin-top: 0;
+}
+.sidebar nav a {
+  display: block;
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #256d47;
+}
+.content {
+  flex: 1;
+  padding: 30px;
+  background: #f5f5f5;
+}
+.main-title {
+  text-align: center;
+  color: #2e8b57;
+}
+.info-item,
+.disease-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-item img,
+.disease-item img {
+  margin-right: 15px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.info-item:hover,
+.disease-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 10px 0;
+}
+button {
+  background: #2e8b57;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: #256d47;
+}
+
+/* --- Rice Classification Page --- */
+.classifier-container {
+  text-align: center;
+  padding: 30px;
+  background: #f9f9f9;
+  border-radius: 20px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.upload-section {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-box {
+  position: relative;
+  width: 420px;
+  height: 230px;
+  border: 3px dashed rgba(76, 175, 80, 0.6);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.upload-box:hover {
+  background: rgba(232, 245, 233, 0.7);
+  transform: scale(1.03);
+  border-color: #43a047;
+  box-shadow: 0 10px 30px rgba(67, 160, 71, 0.25);
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2e7d32;
+  font-size: 18px;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #2e7d32;
+  transition: all 0.3s ease;
+}
+
+.upload-icon {
+  background: linear-gradient(145deg, #a5d6a7, #66bb6a);
+  color: white;
+  font-size: 50px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.upload-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.upload-hint {
+  font-size: 13px;
+  color: #4caf50;
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+.predict-btn {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 17px;
+  transition: all 0.3s ease;
+}
+
+.predict-btn:hover {
+  background: linear-gradient(135deg, #43a047, #1b5e20);
+  transform: translateY(-2px);
+}
+
+.image-preview {
+  margin-top: 30px;
+}
+
+.preview-img {
+  width: 250px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+  transition: transform 0.3s ease;
+}
+
+.preview-img:hover {
+  transform: scale(1.05);
+}
+
+.prediction-result {
+  margin-top: 25px;
+  font-size: 20px;
+  color: #2e7d32;
+  font-weight: bold;
+  background: #e8f5e9;
+  border-radius: 10px;
+  padding: 12px 20px;
+  display: inline-block;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.loading {
+  font-size: 18px;
+  color: #555;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Dragging visual feedback */
+.upload-box.dragover {
+  border-style: solid;
+  border-color: #2e7d32;
+  background: rgba(232, 245, 233, 0.9);
+  transform: scale(1.05);
+}

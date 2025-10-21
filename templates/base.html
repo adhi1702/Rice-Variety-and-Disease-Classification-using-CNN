@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rice App</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>🌾 Menu</h2>
+        <nav>
+          <a href="/" class="{{ 'active' if active=='info' else '' }}"
+            >Rice Information</a
+          >
+          <a
+            href="/classification"
+            class="{{ 'active' if active=='classification' else '' }}"
+            >Rice Classification</a
+          >
+          <a href="/disease" class="{{ 'active' if active=='disease' else '' }}"
+            >Rice Disease Classification</a
+          >
+          <a href="/chatbot" class="{{ 'active' if active=='chatbot' else '' }}"
+            >Rice AI ChatBot</a
+          >
+        </nav>
+      </aside>
+      <main class="content">
+        <h1 class="main-title">
+          🌾 Rice Classification & Disease Detection App
+        </h1>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
