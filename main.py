@@ -7,6 +7,10 @@ from utils.predict import (
     get_rice_info, predict_rice_image, predict_disease_image, answer_question
 )
 from groq import Groq
+import os
+from dotenv import load_dotenv
+load_dotenv()  # This reads your .env file and sets the environment variables
+
 
 
 app = FastAPI(title="🌾 Rice Classification & Disease Detection App")
@@ -46,7 +50,9 @@ async def classification_page(request: Request):
 async def classification_predict(file: UploadFile = File(...)):
     contents = await file.read()
     result = predict_rice_image(contents)
+    print("✅ Model Prediction Result:", result)  # 👈 Add this line
     return JSONResponse(result)
+
 
 @app.get("/disease", response_class=HTMLResponse)
 async def disease_page(request: Request):
@@ -79,8 +85,9 @@ async def chatbot_ask(request: Request):
     if not question:
         return JSONResponse({"answer": "Please ask a valid question."})
 
-    api_key = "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"
-    client = Groq(api_key=api_key)
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+    client = Groq(api_key=GROQ_API_KEY)
 
     try:
         response = client.chat.completions.create(
