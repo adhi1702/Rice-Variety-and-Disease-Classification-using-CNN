@@ -6,7 +6,7 @@ body {
   padding: 0;
   font-family: "Poppins", sans-serif;
   overflow-x: hidden;
-  background: linear-gradient(135deg, #fff5f5, #ffeaea);
+  background: linear-gradient(135deg, #ffeaea, #fff5f5);
 }
 
 /* Classifier container */
@@ -16,9 +16,9 @@ body {
   padding: 50px 25px;
   max-width: 650px;
   margin: 60px auto;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.9);
   border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(255, 0, 0, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
   overflow: hidden;
   color: #222;
@@ -27,10 +27,10 @@ body {
 
 .classifier-container:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
-/* Background image container */
+/* Background images */
 .bg-images-container {
   position: absolute;
   top: 0;
@@ -38,45 +38,50 @@ body {
   width: 100%;
   height: 100%;
   z-index: -1;
+  border-radius: 20px;
   overflow: hidden;
 }
 
-.bg-image {
+.bg-images-container .bg-image {
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.65) blur(1.5px);
   transition: opacity 2s ease-in-out;
 }
 
-.bg-image.active {
-  opacity: 1;
-}
-
-/* Upload box (red theme) */
+/* Upload box */
 .upload-box {
   margin: 70px auto;
   width: 420px;
   height: 230px;
-  border: 3px dashed #b71c1c;
+  border: 3px dashed #d32f2f;
   border-radius: 25px;
   background: linear-gradient(
     135deg,
     rgba(255, 230, 230, 0.95),
-    rgba(255, 180, 180, 0.9)
+    rgba(255, 205, 205, 0.85)
   );
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 25px rgba(183, 28, 28, 0.4);
+  box-shadow: 0 0 20px rgba(229, 57, 53, 0.35);
   cursor: pointer;
   transition: all 0.4s ease;
 }
 
 .upload-box:hover {
-  transform: scale(1.03);
-  box-shadow: 0 12px 30px rgba(183, 28, 28, 0.5);
+  transform: scale(1.04);
+  border-color: #c62828;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 210, 210, 1),
+    rgba(255, 180, 180, 0.9)
+  );
+  box-shadow: 0 0 35px rgba(229, 57, 53, 0.55);
 }
 
 /* Upload label */
@@ -88,9 +93,9 @@ body {
   color: #b71c1c;
 }
 
-/* Upload icon (red tone) */
+/* Upload icon */
 .upload-icon {
-  background: radial-gradient(circle at top left, #ef5350, #b71c1c);
+  background: radial-gradient(circle at top left, #f44336, #b71c1c);
   color: white;
   font-size: 50px;
   width: 90px;
@@ -100,12 +105,13 @@ body {
   justify-content: center;
   align-items: center;
   margin-bottom: 15px;
-  box-shadow: 0 5px 15px rgba(183, 28, 28, 0.5);
-  transition: transform 0.3s ease;
+  box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .upload-icon:hover {
   transform: rotate(10deg) scale(1.1);
+  box-shadow: 0 5px 25px rgba(255, 82, 82, 0.7);
 }
 
 /* Upload text */
@@ -114,35 +120,34 @@ body {
   font-weight: 600;
 }
 
-/* Upload hint */
 .upload-hint {
   font-size: 13px;
   color: #d32f2f;
   margin-top: 5px;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-/* Button (red theme) */
+/* Predict button */
 .predict-btn {
-  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+  background: linear-gradient(135deg, #e53935, #b71c1c);
   color: #fff;
   border: none;
-  padding: 12px 35px;
+  padding: 14px 40px;
   border-radius: 30px;
   cursor: pointer;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: 0.5px;
   transition: all 0.3s ease;
   display: block;
   margin: 25px auto;
-  box-shadow: 0 6px 18px rgba(183, 28, 28, 0.4);
+  box-shadow: 0 0 18px rgba(229, 57, 53, 0.45);
 }
 
 .predict-btn:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, #b71c1c, #880e4f);
-  box-shadow: 0 8px 22px rgba(183, 28, 28, 0.6);
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(135deg, #c62828, #8e0000);
+  box-shadow: 0 0 28px rgba(244, 67, 54, 0.65);
 }
 
 /* Prediction result */
@@ -156,7 +161,7 @@ body {
 /* Loading animation */
 .loading {
   font-size: 18px;
-  color: #d32f2f;
+  color: #555;
   animation: pulse 1.5s infinite;
 }
 
@@ -172,12 +177,34 @@ body {
   }
 }
 
-/* Smooth fade-in overlay for text visibility */
-.classifier-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(5px);
-  z-index: -1;
+/* Overlay for text/content */
+.overlay {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 15px;
+  backdrop-filter: blur(4px);
+}
+
+/* When visible, fade in */
+.overlay.visible {
+  opacity: 1;
+}
+
+/* Headings and paragraph */
+.overlay h2 {
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.overlay .subtitle {
+  color: #f0f0f0;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+  margin-bottom: 25px;
 }

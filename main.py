@@ -86,7 +86,7 @@ async def chatbot_ask(request: Request):
         response = client.chat.completions.create(
             model="llama-3.1-8b-instant",
             messages=[{"role": "user", "content": f"Answer this rice-related question clearly: {question}"}],
-            max_tokens=4096
+            max_tokens=2048
         )
 
         # Make sure to get proper text
